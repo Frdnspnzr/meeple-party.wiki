@@ -23,3 +23,5 @@ If you don't want to do either just log in using any e-mail address and take a l
 You can use this token to log in by visiting `http://localhost:3000/api/auth/callback/email?callbackUrl=http%3A%2F%2Flocalhost%3A3000&token=[YOUR TOKEN]&email=[NAME]%40[URL]`. That last part is the e-mail address you used, the `%40` is the encoding for the @!
 
 After you've logged in for the first time, thus creating a user, open your database once more and update the column _role_ in the table _User_ to the value _ADMIN_ to make yourself an administrator. Then add a row to the table _FeatureFlag_, set _name_ to "show_app" and assign it to the _roles_ "ADMIN", granting you access rights to the page on your local system.
+
+![image](https://user-images.githubusercontent.com/1454778/231189773-417d644f-aa0c-4a4f-a34d-c0252f2d7639.png)
