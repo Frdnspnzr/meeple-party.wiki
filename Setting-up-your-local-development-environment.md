@@ -10,8 +10,16 @@ When everything is set up you should be able to run the Prisma migrations with `
 
 # Running the application
 
-You can start the local development server with `npm run dev`. The console should inform you of the server running and reachable on http://localhost:3000.
+You can start the local development server with `npm run dev`. The console should inform you of the server running and reachable on http://localhost:3000. As currently most of Meeple Party isn't open to the public and there is no easy way to create a local user you won't be able to open anything but the front page.
 
 # Login and user rights
 
-You have to You may use your favorite
+First you have to find a way to log in to your local application. It's possible to set up the social logins for local development (and it's pretty easy for GitHub and a bit more involved for Google), please refer to the [NextAuth.js documentation](https://next-auth.js.org/providers/) if you would like to do so. Alternatively you may set up an e-mail to send you a magic link.
+
+If you don't want to do either just log in using any e-mail address and take a look at the table _VerificationToken_ in your database. For inspecting your database you can use Prisma studio with `npm run "prisma studio"`. Even when Meeple Party is not able to actually send you a magic link it still generates the necessary token.
+
+![image](https://user-images.githubusercontent.com/1454778/231186884-80566943-81d5-4ce5-ad91-afa80a8b3946.png)
+
+You can use this token to log in by visiting `http://localhost:3000/api/auth/callback/email?callbackUrl=http%3A%2F%2Flocalhost%3A3000&token=[YOUR TOKEN]&email=[NAME]%40[URL]`. That last part is the e-mail address you used, the `%40` is the encoding for the @!
+
+After you've logged in for the first time, thus creating a user, open your database once more and update the column _role_ in the table _User_ to the value _ADMIN_ to make yourself an administrator. Then add a row to the table _FeatureFlag_, set _name_ to "show_app" and assign it to the _roles_ "ADMIN", granting you access rights to the page on your local system.
