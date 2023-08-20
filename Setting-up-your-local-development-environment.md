@@ -1,4 +1,4 @@
-After cloning the repository you still need to do some setup to start local development. The database has to be set up and you need to find a way to log into your local application. Create a file for your local environment variables in the main directory called "_.env.local_". You will put your local configuration there.
+After cloning the repository you still need to do some setup to start local development. The database has to be set up and you need to find a way to log into your local application. Create a file for your local environment variables in the main directory called "_.env.local_". You will put your local configuration there. 
 
 # Database setup
 
@@ -14,14 +14,8 @@ You can start the local development server with `npm run dev`. The console shoul
 
 # Login and user rights
 
-First you have to find a way to log in to your local application. It's possible to set up the social logins for local development (and it's pretty easy for GitHub and a bit more involved for Google), please refer to the [NextAuth.js documentation](https://next-auth.js.org/providers/) if you would like to do so. Alternatively you may set up an e-mail to send you a magic link.
+First you have to find a way to log in to your local application. It's possible to set up the social logins for local development, please refer to the [NextAuth.js documentation](https://next-auth.js.org/providers/) if you would like to do so. Alternatively you may set up an SMTP server to send you a magic link. You may use a server of your choice, a local server provided by you or use a dedicated development server provider like [debugmail.io](https://debugmail.io/). You can then send login using your (or any) e-mail address.
 
-If you don't want to do either just log in using any e-mail address and take a look at the table _VerificationToken_ in your database. For inspecting your database you can use Prisma studio with `npm run "prisma studio"`. Even when Meeple Party is not able to actually send you a magic link it still generates the necessary token.
+Afterwards you need to make sure that your local user has the necessary feature flags set. The only feature flag currenty in use is _show_app_ to see anything other than the front page. You need to your editor your database directly (through your favourite PostgreSQL client or using [https://www.prisma.io/studio](Prisma Studio)). Add a feature flag called _show_app_ to the table _FeatureFlag_ and assign it to all roles (ADMIN, FRIENDS_FAMILY, USER and PREMIUM).
 
-![image](https://user-images.githubusercontent.com/1454778/231186884-80566943-81d5-4ce5-ad91-afa80a8b3946.png)
-
-You can use this token to log in by visiting `http://localhost:3000/api/auth/callback/email?callbackUrl=http%3A%2F%2Flocalhost%3A3000&token=[YOUR TOKEN]&email=[NAME]%40[URL]`. That last part is the e-mail address you used, the `%40` is the encoding for the @!
-
-After you've logged in for the first time, thus creating a user, open your database once more and update the column _role_ in the table _User_ to the value _ADMIN_ to make yourself an administrator. Then add a row to the table _FeatureFlag_, set _name_ to "show_app" and assign it to the _roles_ "ADMIN", granting you access rights to the page on your local system.
-
-![image](https://user-images.githubusercontent.com/1454778/231189773-417d644f-aa0c-4a4f-a34d-c0252f2d7639.png)
+You should now be able to log in to your local Meeple Party and start developing!
